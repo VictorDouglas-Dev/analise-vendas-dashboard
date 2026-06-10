@@ -1,0 +1,13 @@
+/*
+ * Medidas DAX - Projeto Análise Executiva de Vendas
+ * Estas medidas sustentam os indicadores (cards) do Dashboard.
+ */
+
+-- 1. Soma total das vendas brutas
+Total Vendas = SUM(fat_vendas[valor_venda])
+
+-- 2. Contagem total de pedidos realizados
+Total Pedidos = COUNT(fat_vendas[id_venda])
+
+-- 3. Cálculo do ticket médio (protegido contra divisão por zero)
+Ticket Médio = DIVIDE([Total Vendas], [Total Pedidos], 0)
